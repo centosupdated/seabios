@@ -1,0 +1,138 @@
+From 141d320f8763898865780ef07fe6e242279df6d1 Mon Sep 17 00:00:00 2001
+From: Laszlo Ersek <lersek@redhat.com>
+Date: Fri, 24 Jan 2014 18:50:34 -0500
+Subject: [PATCH 3/6] resume: restore piix pm config registers after resume
+
+Message-id: <1390589434-13326-2-git-send-email-lersek@redhat.com>
+Patchwork-id: 56947
+O-Subject: [RHEL-7.0 seabios PATCH 1/1] resume: restore piix pm config registers after resume
+Bugzilla: 1049860
+RH-Acked-by: Michael S. Tsirkin <mst@redhat.com>
+RH-Acked-by: Gerd Hoffmann <kraxel@redhat.com>
+RH-Acked-by: Marcel Apfelbaum <marcel.a@redhat.com>
+
+From: Marcel Apfelbaum <marcel.a@redhat.com>
+
+On resume, the OS queries the power management event that
+caused it. In order to complete this task, it executes some
+reads to the piix pm io space. This all happens before the
+OS has a chance to restore the PCI config space for devices,
+so it is bios's responsibility to make sure the pm IO space
+is configured correctly. (During suspend, the piix pm
+configuration space is lost).
+
+Note: For 'ordinary' pci devices the config space is
+saved by the OS on sleep and restored on resume.
+
+Signed-off-by: Marcel Apfelbaum <marcel.a@redhat.com>
+Acked-by: Michael S. Tsirkin <mst@redhat.com>
+(cherry picked from commit 40d020f56226aee7c75a6c29f471c4b866765732)
+
+Conflicts (mainly due to not having upstream d83c87b, "Normalize POST
+initialization function name suffixes."):
+
+	src/pciinit.c
+	src/resume.c
+	src/util.h
+
+Signed-off-by: Laszlo Ersek <lersek@redhat.com>
+---
+ src/util.h    |  1 +
+ src/pciinit.c | 26 ++++++++++++++++++++++----
+ src/resume.c  |  2 ++
+ 3 files changed, 25 insertions(+), 4 deletions(-)
+
+Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
+---
+ src/pciinit.c | 26 ++++++++++++++++++++++----
+ src/resume.c  |  2 ++
+ src/util.h    |  1 +
+ 3 files changed, 25 insertions(+), 4 deletions(-)
+
+diff --git a/src/pciinit.c b/src/pciinit.c
+index b3f359f..e501964 100644
+--- a/src/pciinit.c
++++ b/src/pciinit.c
+@@ -225,10 +225,8 @@ static void apple_macio_init(struct pci_device *pci, void *arg)
+     pci_set_io_region_addr(pci, 0, 0x80800000, 0);
+ }
+ 
+-/* PIIX4 Power Management device (for ACPI) */
+-static void piix4_pm_init(struct pci_device *pci, void *arg)
++static void piix4_pm_config_setup(u16 bdf)
+ {
+-    u16 bdf = pci->bdf;
+     // acpi sci is hardwired to 9
+     pci_config_writeb(bdf, PCI_INTERRUPT_LINE, 9);
+ 
+@@ -236,6 +234,15 @@ static void piix4_pm_init(struct pci_device *pci, void *arg)
+     pci_config_writeb(bdf, 0x80, 0x01); /* enable PM io space */
+     pci_config_writel(bdf, 0x90, PORT_SMB_BASE | 1);
+     pci_config_writeb(bdf, 0xd2, 0x09); /* enable SMBus io space */
++}
++
++static int PiixPmBDF = -1;
++
++/* PIIX4 Power Management device (for ACPI) */
++static void piix4_pm_setup(struct pci_device *pci, void *arg)
++{
++    PiixPmBDF = pci->bdf;
++    piix4_pm_config_setup(pci->bdf);
+ 
+     pmtimer_init(PORT_ACPI_PM_BASE + 0x08, PM_TIMER_FREQUENCY / 1000);
+ }
+@@ -278,7 +285,7 @@ static const struct pci_device_id pci_device_tbl[] = {
+ 
+     /* PIIX4 Power Management device (for ACPI) */
+     PCI_DEVICE(PCI_VENDOR_ID_INTEL, PCI_DEVICE_ID_INTEL_82371AB_3,
+-               piix4_pm_init),
++               piix4_pm_setup),
+     PCI_DEVICE(PCI_VENDOR_ID_INTEL, PCI_DEVICE_ID_INTEL_ICH9_SMBUS,
+                ich9_smbus_init),
+ 
+@@ -289,6 +296,17 @@ static const struct pci_device_id pci_device_tbl[] = {
+     PCI_DEVICE_END,
+ };
+ 
++void pci_resume(void)
++{
++    if (!CONFIG_QEMU) {
++        return;
++    }
++
++    if (PiixPmBDF >= 0) {
++        piix4_pm_config_setup(PiixPmBDF);
++    }
++}
++
+ static void pci_bios_init_device(struct pci_device *pci)
+ {
+     u16 bdf = pci->bdf;
+diff --git a/src/resume.c b/src/resume.c
+index f1a96ac..eed94aa 100644
+--- a/src/resume.c
++++ b/src/resume.c
+@@ -111,6 +111,8 @@ s3_resume(void)
+     pic_setup();
+     smm_init();
+ 
++    pci_resume();
++
+     s3_resume_vga_init();
+ 
+     make_bios_readonly();
+diff --git a/src/util.h b/src/util.h
+index e46d298..59c0fcf 100644
+--- a/src/util.h
++++ b/src/util.h
+@@ -317,6 +317,7 @@ void qemu_prep_reset(void);
+ // pciinit.c
+ extern const u8 pci_irqs[4];
+ void pci_setup(void);
++void pci_resume(void);
+ 
+ // smm.c
+ void smm_init(void);
+-- 
+1.8.3.1
+

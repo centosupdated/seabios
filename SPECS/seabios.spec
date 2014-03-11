@@ -1,6 +1,6 @@
 Name:           seabios
 Version:        1.7.2.2
-Release:        4%{?dist}
+Release:        12%{?dist}
 Summary:        Open-source legacy BIOS implementation
 
 Group:          Applications/Emulators
@@ -20,6 +20,7 @@ Source12:       config.vga.qxl
 Source13:       config.vga.stdvga
 Source14:       config.vga.vmware
 Source15:       config.base
+Source16:       config.base-256k
 
 # Add pvpanic device driver (rhbz 967777)
 Patch1: Add-pvpanic-device-driver.patch
@@ -49,13 +50,36 @@ Patch12: seabios-usb-add-xhci-support.patch
 Patch13: seabios-xhci-adaptions-for-old-rhel7-seabios-codebase.patch
 # For bz#1016974 - [HP 7.0 FEAT]: Increase KVM guest supported memory to 4TiB
 Patch14: seabios-allow-1TB-of-RAM.patch
+# For bz#1038604 - make seabios 256k for rhel7 machine types
+Patch15: seabios-build-explicitly-set-ROM-size.patch
+# For bz#1034877 - export acpi tables to guests (seabios)
+Patch16: seabios-biostables-support-looking-up-RSDP.patch
+# For bz#1034877 - export acpi tables to guests (seabios)
+Patch17: seabios-romfile_loader-utility-to-patch-in-memory-ROM-files.patch
+# For bz#1034877 - export acpi tables to guests (seabios)
+Patch18: seabios-acpi-load-and-link-tables-through-romfile-loader.patch
+# For bz#979898 - [qemu-kvm]The win2k3-32 guest display is abnormal when using -vga cirrus
+Patch19: seabios-vgabios-Fix-cirrus-memory-clear-on-mode-switch.patch
+# For bz#1013418 - qemu-kvm with a virtio-scsi controler without devices attached quits after stop/cont in HMP/QMP
+Patch20: seabios-init_virtio_scsi-reset-the-HBA-before-freeing-its-vi.patch
+# For bz#1052837 - The wrong DMI structures could not be decoded while booting vm with -smbios params
+Patch21: seabios-smbios-catch-zero-length-strings.patch
+# For bz#1049860 - Guest agent command hang there after restore the guest from the save file
+Patch22: seabios-resume-restore-piix-pm-config-registers-after-resume.patch
+# For bz#1055832 - can not see seabios GUI when boot with 155 virtio-blk-pci disks via pci-bridge
+Patch23: seabios-pci-align-64bit-pci-regions-to-1G.patch
+# For bz#1055832 - can not see seabios GUI when boot with 155 virtio-blk-pci disks via pci-bridge
+Patch24: seabios-pci-log-pci-windows.patch
+# For bz#1055832 - can not see seabios GUI when boot with 155 virtio-blk-pci disks via pci-bridge
+Patch25: seabios-pci-improve-io-address-space-allocation.patch
+# For bz#1050775 - [whql]KVM internal error. Suberror: 1 when win8.1-32 guest run HCK jobs
+Patch26: seabios-Workaround-for-a-win8.1-32-S4-resume-bug.patch
 
 BuildRequires: python iasl
 ExclusiveArch: x86_64
 
 Requires: %{name}-bin = %{version}-%{release}
 Requires: seavgabios-bin = %{version}-%{release}
-Buildarch: x86_64
 
 # Seabios is noarch, but required on architectures which cannot build it.
 # Disable debuginfo because it is of no use to us.
@@ -78,8 +102,6 @@ that a typical x86 proprietary BIOS implements.
 
 %package bin
 Summary: Seabios for x86
-Buildarch: noarch
-
 
 %description bin
 SeaBIOS is an open-source legacy BIOS implementation which can be used as
@@ -89,10 +111,8 @@ that a typical x86 proprietary BIOS implements.
 
 %package -n seavgabios-bin
 Summary: Seavgabios for x86
-Buildarch: noarch
-
-Obsoletes: vgabios < vgabios-0.6c-10
-Provides: vgabios = vgabios-0.6c-10
+Obsoletes: vgabios < 0.6c-10
+Provides: vgabios = 0.6c-10
 
 
 %description -n seavgabios-bin
@@ -115,21 +135,39 @@ SeaVGABIOS is an open-source VGABIOS implementation.
 %patch12 -p1
 %patch13 -p1
 %patch14 -p1
+%patch15 -p1
+%patch16 -p1
+%patch17 -p1
+%patch18 -p1
+%patch19 -p1
+%patch20 -p1
+%patch21 -p1
+%patch22 -p1
+%patch23 -p1
+%patch24 -p1
+%patch25 -p1
+%patch26 -p1
 
 # Store version to be used
 echo "%{name}-%{version}-%release" > .version
 
 %build
-cp %{SOURCE15} .config
-make oldnoconfig V=1
-sed -i 's,CONFIG_DEBUG_LEVEL=.*,CONFIG_DEBUG_LEVEL=%{debug_level},g' .config
-
 export CFLAGS="$RPM_OPT_FLAGS"
 mkdir binaries
 
-# seabios
+# seabios 128k
+cp %{SOURCE15} .config
+make oldnoconfig V=1
+sed -i 's,CONFIG_DEBUG_LEVEL=.*,CONFIG_DEBUG_LEVEL=%{debug_level},g' .config
 make
 cp out/bios.bin binaries
+
+# seabios 256k
+cp %{SOURCE16} .config
+make oldnoconfig V=1
+sed -i 's,CONFIG_DEBUG_LEVEL=.*,CONFIG_DEBUG_LEVEL=%{debug_level},g' .config
+make
+cp out/bios.bin binaries/bios-256k.bin
 
 # seavgabios
 for config in %{SOURCE10} %{SOURCE11} %{SOURCE12} %{SOURCE13} %{SOURCE14}; do
@@ -146,7 +184,7 @@ done
 %install
 mkdir -p $RPM_BUILD_ROOT%{_datadir}/seabios
 mkdir -p $RPM_BUILD_ROOT%{_datadir}/seavgabios
-install -m 0644 binaries/bios.bin $RPM_BUILD_ROOT%{_datadir}/seabios
+install -m 0644 binaries/bios*.bin $RPM_BUILD_ROOT%{_datadir}/seabios
 install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 
 
@@ -156,7 +194,7 @@ install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 
 %files bin
 %dir %{_datadir}/seabios/
-%{_datadir}/seabios/bios.bin
+%{_datadir}/seabios/bios*.bin
 
 %files -n seavgabios-bin
 %dir %{_datadir}/seavgabios/
@@ -164,6 +202,52 @@ install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 
 
 %changelog
+* Tue Mar 11 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.7.2.2-12.el7
+- seabios-Workaround-for-a-win8.1-32-S4-resume-bug.patch [bz#1050775]
+- Resolves: bz#1050775
+  ([whql]KVM internal error. Suberror: 1 when win8.1-32 guest run HCK jobs)
+
+* Wed Feb 05 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.7.2.2-11.el7
+- seabios-init_virtio_scsi-reset-the-HBA-before-freeing-its-vi.patch [bz#1013418]
+- seabios-smbios-catch-zero-length-strings.patch [bz#1052837]
+- seabios-resume-restore-piix-pm-config-registers-after-resume.patch [bz#1049860]
+- seabios-pci-align-64bit-pci-regions-to-1G.patch [bz#1055832]
+- seabios-pci-log-pci-windows.patch [bz#1055832]
+- seabios-pci-improve-io-address-space-allocation.patch [bz#1055832]
+- Resolves: bz#1013418
+  (qemu-kvm with a virtio-scsi controler without devices attached quits after stop/cont in HMP/QMP)
+- Resolves: bz#1049860
+  (Guest agent command hang there after restore the guest from the save file)
+- Resolves: bz#1052837
+  (The wrong DMI structures could not be decoded while booting vm with -smbios params)
+- Resolves: bz#1055832
+  (can not see seabios GUI when boot with 155 virtio-blk-pci disks via pci-bridge)
+
+* Mon Jan 13 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.7.2.2-10.el7
+- Fixed seavgabios-bin obsoletes/provides [bz#1035452]
+- Resolves: bz#1035452
+  ( seavgabios-bin has bad obsoletes/provides for "vgabios")
+
+* Mon Jan 13 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.7.2.2-8.el7
+- seabios-vgabios-Fix-cirrus-memory-clear-on-mode-switch.patch [bz#979898]
+- Resolves: bz#979898
+  ([qemu-kvm]The win2k3-32 guest display is abnormal when using -vga cirrus)
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.7.2.2-7
+- Mass rebuild 2013-12-27
+
+* Tue Dec 17 2013 Michal Novotny <minovotn@redhat.com> - seabios-1.7.2.2-6.el7
+- seabios-biostables-support-looking-up-RSDP.patch [bz#1034877]
+- seabios-romfile_loader-utility-to-patch-in-memory-ROM-files.patch [bz#1034877]
+- seabios-acpi-load-and-link-tables-through-romfile-loader.patch [bz#1034877]
+- Resolves: bz#1034877
+  (export acpi tables to guests (seabios))
+
+* Tue Dec 10 2013 Miroslav Rezanina <mrezanin@redhat.com> - 1.7.2.2-5.el7
+- seabios-build-explicitly-set-ROM-size.patch [bz#1038604]
+- Resolves: bz#1038604
+  (make seabios 256k for rhel7 machine types)
+
 * Tue Nov 05 2013 Miroslav Rezanina <mrezanin@redhat.com> - 1.7.2.2-4.el7
 - seabios-Introduce-and-convert-pmm-code-to-use-standard-list-.patch [bz#947051]
 - seabios-Fix-error-in-hlist_for_each_entry_safe-macro.patch [bz#947051]
