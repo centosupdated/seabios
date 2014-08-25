@@ -1,6 +1,6 @@
 Name:           seabios
 Version:        1.7.2.2
-Release:        12%{?dist}
+Release:        12%{?dist}.1
 Summary:        Open-source legacy BIOS implementation
 
 Group:          Applications/Emulators
@@ -74,6 +74,8 @@ Patch24: seabios-pci-log-pci-windows.patch
 Patch25: seabios-pci-improve-io-address-space-allocation.patch
 # For bz#1050775 - [whql]KVM internal error. Suberror: 1 when win8.1-32 guest run HCK jobs
 Patch26: seabios-Workaround-for-a-win8.1-32-S4-resume-bug.patch
+# For bz#1124216 - smbios table 0 vendor string should be Seabios (for rhel6 compatibility) [7.1+7.0.z]
+Patch27: seabios-smbios-set-bios-vendor-version-fields-to-Seabios-0.5.patch
 
 BuildRequires: python iasl
 ExclusiveArch: x86_64
@@ -147,6 +149,7 @@ SeaVGABIOS is an open-source VGABIOS implementation.
 %patch24 -p1
 %patch25 -p1
 %patch26 -p1
+%patch27 -p1
 
 # Store version to be used
 echo "%{name}-%{version}-%release" > .version
@@ -202,6 +205,11 @@ install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 
 
 %changelog
+* Wed Aug 13 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.7.2.2-12.el7_0.1
+- seabios-smbios-set-bios-vendor-version-fields-to-Seabios-0.5.patch [bz#1124216]
+- Resolves: bz#1124216
+  (smbios table 0 vendor string should be Seabios (for rhel6 compatibility) [7.1+7.0.z])
+
 * Tue Mar 11 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.7.2.2-12.el7
 - seabios-Workaround-for-a-win8.1-32-S4-resume-bug.patch [bz#1050775]
 - Resolves: bz#1050775
