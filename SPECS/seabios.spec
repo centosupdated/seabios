@@ -1,6 +1,6 @@
 Name:           seabios
-Version:        1.7.2.2
-Release:        12%{?dist}.1
+Version:        1.7.5
+Release:        8%{?dist}
 Summary:        Open-source legacy BIOS implementation
 
 Group:          Applications/Emulators
@@ -22,63 +22,18 @@ Source14:       config.vga.vmware
 Source15:       config.base
 Source16:       config.base-256k
 
-# Add pvpanic device driver (rhbz 967777)
-Patch1: Add-pvpanic-device-driver.patch
-# For bz#920140 - qemu-kvm emulation of 2.88M floppy fails
-Patch2: seabios-floppy-Introduce-struct-floppy_pio_s-for-floppy-PIO-.patch
-# For bz#920140 - qemu-kvm emulation of 2.88M floppy fails
-Patch3: seabios-floppy-Cleanup-floppy-irq-wait-handling.patch
-# For bz#920140 - qemu-kvm emulation of 2.88M floppy fails
-Patch4: seabios-floppy-Implement-media-format-sensing.patch
-# For bz#894979 - place rpm version info into version banner
-Patch5: seabios-Place-rpm-version-info-into-version-banner.patch
-# For bz#1005747 - fail to boot rhel7 guest with >126(21 ahci controller) ahci disks
-Patch6: seabios-ahci-add-missing-check-for-allocation-failure.patch
-# For bz#947051 - [RFE] implement xhci support in seabios
-Patch7: seabios-Introduce-and-convert-pmm-code-to-use-standard-list-.patch
-# For bz#947051 - [RFE] implement xhci support in seabios
-Patch8: seabios-Fix-error-in-hlist_for_each_entry_safe-macro.patch
-# For bz#947051 - [RFE] implement xhci support in seabios
-Patch9: seabios-Another-fix-for-hlist_for_each_entry_safe.patch
-# For bz#947051 - [RFE] implement xhci support in seabios
-Patch10: seabios-uas-add-temporary-superspeed-stopgap.patch
-# For bz#947051 - [RFE] implement xhci support in seabios
-Patch11: seabios-usb-add-usb_update_pipe.patch
-# For bz#947051 - [RFE] implement xhci support in seabios
-Patch12: seabios-usb-add-xhci-support.patch
-# For bz#947051 - [RFE] implement xhci support in seabios
-Patch13: seabios-xhci-adaptions-for-old-rhel7-seabios-codebase.patch
-# For bz#1016974 - [HP 7.0 FEAT]: Increase KVM guest supported memory to 4TiB
-Patch14: seabios-allow-1TB-of-RAM.patch
-# For bz#1038604 - make seabios 256k for rhel7 machine types
-Patch15: seabios-build-explicitly-set-ROM-size.patch
-# For bz#1034877 - export acpi tables to guests (seabios)
-Patch16: seabios-biostables-support-looking-up-RSDP.patch
-# For bz#1034877 - export acpi tables to guests (seabios)
-Patch17: seabios-romfile_loader-utility-to-patch-in-memory-ROM-files.patch
-# For bz#1034877 - export acpi tables to guests (seabios)
-Patch18: seabios-acpi-load-and-link-tables-through-romfile-loader.patch
-# For bz#979898 - [qemu-kvm]The win2k3-32 guest display is abnormal when using -vga cirrus
-Patch19: seabios-vgabios-Fix-cirrus-memory-clear-on-mode-switch.patch
-# For bz#1013418 - qemu-kvm with a virtio-scsi controler without devices attached quits after stop/cont in HMP/QMP
-Patch20: seabios-init_virtio_scsi-reset-the-HBA-before-freeing-its-vi.patch
-# For bz#1052837 - The wrong DMI structures could not be decoded while booting vm with -smbios params
-Patch21: seabios-smbios-catch-zero-length-strings.patch
-# For bz#1049860 - Guest agent command hang there after restore the guest from the save file
-Patch22: seabios-resume-restore-piix-pm-config-registers-after-resume.patch
-# For bz#1055832 - can not see seabios GUI when boot with 155 virtio-blk-pci disks via pci-bridge
-Patch23: seabios-pci-align-64bit-pci-regions-to-1G.patch
-# For bz#1055832 - can not see seabios GUI when boot with 155 virtio-blk-pci disks via pci-bridge
-Patch24: seabios-pci-log-pci-windows.patch
-# For bz#1055832 - can not see seabios GUI when boot with 155 virtio-blk-pci disks via pci-bridge
-Patch25: seabios-pci-improve-io-address-space-allocation.patch
+
+Patch0002: seabios-Place-rpm-version-info-into-version-banner.patch
+Patch0003: seabios-allow-1TB-of-RAM.patch
+# For bz#1123299 - smbios table 0 vendor string should be Seabios (for rhel6 compatibility) [7.1+7.0.z]
+Patch4: seabios-smbios-set-bios-vendor-version-fields-to-Seabios-0.5.patch
 # For bz#1050775 - [whql]KVM internal error. Suberror: 1 when win8.1-32 guest run HCK jobs
-Patch26: seabios-Workaround-for-a-win8.1-32-S4-resume-bug.patch
-# For bz#1124216 - smbios table 0 vendor string should be Seabios (for rhel6 compatibility) [7.1+7.0.z]
-Patch27: seabios-smbios-set-bios-vendor-version-fields-to-Seabios-0.5.patch
+Patch5: seabios-Workaround-for-a-win8.1-32-S4-resume-bug.patch
+# For bz#1096560 - fail to assign correct order for the boot device in seabios as we specified the bootindex in qemu-kvm cli(under the same virtio-scsi-pci)
+Patch6: seabios-boot-Fix-boot-order-for-SCSI-target-lun-9.patch
 
 BuildRequires: python iasl
-ExclusiveArch: x86_64
+ExclusiveArch: x86_64 %{power64}
 
 Requires: %{name}-bin = %{version}-%{release}
 Requires: seavgabios-bin = %{version}-%{release}
@@ -104,6 +59,7 @@ that a typical x86 proprietary BIOS implements.
 
 %package bin
 Summary: Seabios for x86
+BuildArch: noarch
 
 %description bin
 SeaBIOS is an open-source legacy BIOS implementation which can be used as
@@ -113,6 +69,8 @@ that a typical x86 proprietary BIOS implements.
 
 %package -n seavgabios-bin
 Summary: Seavgabios for x86
+BuildArch: noarch
+
 Obsoletes: vgabios < 0.6c-10
 Provides: vgabios = 0.6c-10
 
@@ -123,64 +81,42 @@ SeaVGABIOS is an open-source VGABIOS implementation.
 
 %prep
 %setup -q
-%patch1 -p1
-%patch2 -p1
-%patch3 -p1
+
+%patch0002 -p1
+%patch0003 -p1
 %patch4 -p1
 %patch5 -p1
 %patch6 -p1
-%patch7 -p1
-%patch8 -p1
-%patch9 -p1
-%patch10 -p1
-%patch11 -p1
-%patch12 -p1
-%patch13 -p1
-%patch14 -p1
-%patch15 -p1
-%patch16 -p1
-%patch17 -p1
-%patch18 -p1
-%patch19 -p1
-%patch20 -p1
-%patch21 -p1
-%patch22 -p1
-%patch23 -p1
-%patch24 -p1
-%patch25 -p1
-%patch26 -p1
-%patch27 -p1
 
 # Store version to be used
 echo "%{name}-%{version}-%release" > .version
 
 %build
+%ifarch x86_64
 export CFLAGS="$RPM_OPT_FLAGS"
 mkdir binaries
 
+build_bios() {
+    make clean distclean
+    cp $1 .config
+    echo "CONFIG_DEBUG_LEVEL=%{debug_level}" >> .config
+    make oldnoconfig V=1
+
+    make V=1 $4
+
+    cp out/$2 binaries/$3
+}
+
 # seabios 128k
-cp %{SOURCE15} .config
-make oldnoconfig V=1
-sed -i 's,CONFIG_DEBUG_LEVEL=.*,CONFIG_DEBUG_LEVEL=%{debug_level},g' .config
-make
-cp out/bios.bin binaries
+build_bios %{SOURCE15} bios.bin bios.bin
 
 # seabios 256k
-cp %{SOURCE16} .config
-make oldnoconfig V=1
-sed -i 's,CONFIG_DEBUG_LEVEL=.*,CONFIG_DEBUG_LEVEL=%{debug_level},g' .config
-make
-cp out/bios.bin binaries/bios-256k.bin
+build_bios %{SOURCE16} bios.bin bios-256k.bin
 
 # seavgabios
 for config in %{SOURCE10} %{SOURCE11} %{SOURCE12} %{SOURCE13} %{SOURCE14}; do
 	name=${config#*config.vga.}
-	make clean distclean
-	cp ${config} .config
-	echo "CONFIG_DEBUG_LEVEL=%{debug_level}" >> .config
-	make oldnoconfig
-	make
-	cp out/vgabios.bin binaries/vgabios-${name}.bin
+    build_bios ${config} vgabios.bin vgabios-${name}.bin out/vgabios.bin
 done
 
 
@@ -202,18 +138,41 @@ install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 %files -n seavgabios-bin
 %dir %{_datadir}/seavgabios/
 %{_datadir}/seavgabios/vgabios*.bin
-
+%endif
 
 %changelog
-* Wed Aug 13 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.7.2.2-12.el7_0.1
-- seabios-smbios-set-bios-vendor-version-fields-to-Seabios-0.5.patch [bz#1124216]
-- Resolves: bz#1124216
+* Tue Jan 20 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.7.5-8.el7
+- seabios-turn-off-stack-switching-for-vgabios.patch [bz#1182634]
+- Resolves: bz#1182634
+  (Remove CONFIG_VGA_ALLOCATE_EXTRA_STACK)
+
+* Wed Jan 14 2015 jblazek@redhat.com - 1.7.5-7
+- rebuilt with rpm-4.11.1-25.el7
+- Resolves: bz#1163924
+
+* Thu Nov 20 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.7.5-6.el7
+- seabios-Extend-ExclusiveArch-to-power64-architectures.patch [bz#1163924]
+- Resolves: bz#1163924
+  (seabios is needed for ppc64 and ppc64le but marked ExclusiveArch aarch64)
+
+* Tue Aug 26 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.7.5-5.el7
+- seabios-Workaround-for-a-win8.1-32-S4-resume-bug.patch [bz#1050775]
+- seabios-boot-Fix-boot-order-for-SCSI-target-lun-9.patch [bz#1096560]
+- Resolves: bz#1096560
+  (fail to assign correct order for the boot device in seabios as we specified the bootindex in qemu-kvm cli(under the same virtio-scsi-pci))
+
+* Wed Aug 13 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.7.5-4.el7
+- seabios-smbios-set-bios-vendor-version-fields-to-Seabios-0.5.patch [bz#1123299]
+- Resolves: bz#1123299
   (smbios table 0 vendor string should be Seabios (for rhel6 compatibility) [7.1+7.0.z])
 
-* Tue Mar 11 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.7.2.2-12.el7
-- seabios-Workaround-for-a-win8.1-32-S4-resume-bug.patch [bz#1050775]
-- Resolves: bz#1050775
-  ([whql]KVM internal error. Suberror: 1 when win8.1-32 guest run HCK jobs)
+* Sat Aug 02 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.7.5-2.el7
+- seabios-Build-seabios-as-noarch.patch [bz#1118380]
+- Resolves: bz#1118380
+  (Seabios build required for ppc64)
+
+* Wed May 28 2014 Gerd Hoffmann <kraxel@redhat.com> - 1.7.5-1.el7
+- rebase to seabios 1.7.5
 
 * Wed Feb 05 2014 Miroslav Rezanina <mrezanin@redhat.com> - 1.7.2.2-11.el7
 - seabios-init_virtio_scsi-reset-the-HBA-before-freeing-its-vi.patch [bz#1013418]

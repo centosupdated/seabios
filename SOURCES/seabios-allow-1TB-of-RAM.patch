@@ -1,7 +1,7 @@
-From 90414ef38b1f32b5b844e1fc27d30bd6d229f5de Mon Sep 17 00:00:00 2001
+From f8461b3d0468a0ff2807ba1445513f3725ba350a Mon Sep 17 00:00:00 2001
 From: Andrea Arcangeli <aarcange@redhat.com>
 Date: Tue, 8 Oct 2013 17:07:23 +0200
-Subject: [PATCH 8/8] allow >1TB of RAM
+Subject: allow >1TB of RAM
 
 RH-Author: Andrea Arcangeli <aarcange@redhat.com>
 Message-id: <1381252043-13480-2-git-send-email-aarcange@redhat.com>
@@ -22,15 +22,33 @@ Signed-off-by: Andrea Arcangeli <aarcange@redhat.com>
 
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
 ---
- src/cmos.h |    7 ++++---
- src/post.c |    7 ++++---
+ src/fw/paravirt.c | 7 ++++---
+ src/hw/rtc.h      | 7 ++++---
  2 files changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/src/cmos.h b/src/cmos.h
-index e4b6462..e810534 100644
---- a/src/cmos.h
-+++ b/src/cmos.h
-@@ -36,9 +36,10 @@
+diff --git a/src/fw/paravirt.c b/src/fw/paravirt.c
+index db22ae8..34fd0ac 100644
+--- a/src/fw/paravirt.c
++++ b/src/fw/paravirt.c
+@@ -334,9 +334,10 @@ qemu_cfg_e820(void)
+     }
+ 
+     // Check for memory over 4Gig in cmos
+-    u64 high = ((rtc_read(CMOS_MEM_HIGHMEM_LOW) << 16)
+-                | ((u32)rtc_read(CMOS_MEM_HIGHMEM_MID) << 24)
+-                | ((u64)rtc_read(CMOS_MEM_HIGHMEM_HIGH) << 32));
++    u64 high = ((rtc_read(CMOS_MEM_HIGHMEM_16) << 16)
++                | ((u32)rtc_read(CMOS_MEM_HIGHMEM_24) << 24)
++                | ((u64)rtc_read(CMOS_MEM_HIGHMEM_32) << 32)
++                | ((u64)rtc_read(CMOS_MEM_HIGHMEM_40) << 40));
+     RamSizeOver4G = high;
+     add_e820(0x100000000ull, high, E820_RAM);
+     dprintf(1, "RamSizeOver4G: 0x%016llx [cmos]\n", RamSizeOver4G);
+diff --git a/src/hw/rtc.h b/src/hw/rtc.h
+index 252e73a..c4369f8 100644
+--- a/src/hw/rtc.h
++++ b/src/hw/rtc.h
+@@ -41,9 +41,10 @@
  #define CMOS_BIOS_BOOTFLAG1      0x38
  #define CMOS_BIOS_DISKTRANSFLAG  0x39
  #define CMOS_BIOS_BOOTFLAG2      0x3d
@@ -43,25 +61,7 @@ index e4b6462..e810534 100644
 +#define CMOS_MEM_HIGHMEM_40      0x5e
  #define CMOS_BIOS_SMP_COUNT      0x5f
  
- // CMOS_FLOPPY_DRIVE_TYPE bitdefs
-diff --git a/src/post.c b/src/post.c
-index f3b56b8..737c16d 100644
---- a/src/post.c
-+++ b/src/post.c
-@@ -122,9 +122,10 @@ ram_probe(void)
-         add_e820(0, rs, E820_RAM);
- 
-         // Check for memory over 4Gig
--        u64 high = ((inb_cmos(CMOS_MEM_HIGHMEM_LOW) << 16)
--                    | ((u32)inb_cmos(CMOS_MEM_HIGHMEM_MID) << 24)
--                    | ((u64)inb_cmos(CMOS_MEM_HIGHMEM_HIGH) << 32));
-+        u64 high = ((inb_cmos(CMOS_MEM_HIGHMEM_16) << 16)
-+                    | ((u32)inb_cmos(CMOS_MEM_HIGHMEM_24) << 24)
-+                    | ((u64)inb_cmos(CMOS_MEM_HIGHMEM_32) << 32)
-+		    | ((u64)inb_cmos(CMOS_MEM_HIGHMEM_40) << 40));
-         RamSizeOver4G = high;
-         add_e820(0x100000000ull, high, E820_RAM);
- 
+ // RTC register flags
 -- 
-1.7.1
+1.9.3
 

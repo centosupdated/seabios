@@ -1,0 +1,74 @@
+From 4ca7fbed401c2aa39fea49859f4b89c839a36684 Mon Sep 17 00:00:00 2001
+From: Markus Armbruster <armbru@pond.sub.org>
+Date: Fri, 15 Aug 2014 15:05:26 +0200
+Subject: [PATCH 2/2] boot: Fix boot order for SCSI target, lun > 9
+
+Message-id: <1408115126-2841-2-git-send-email-armbru@pond.sub.org>
+Patchwork-id: 60594
+O-Subject: [PATCH RHEL-7.1 seabios 1/1] boot: Fix boot order for SCSI target, lun > 9
+Bugzilla: 1096560
+RH-Acked-by: Amos Kong <akong@redhat.com>
+RH-Acked-by: Jeff Nelson <jenelson@redhat.com>
+RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
+
+From: Markus Armbruster <armbru@redhat.com>
+
+We identify devices by their Open Firmware device paths.  The path
+component for the logical unit on a bus is incorrect:
+bootprio_find_scsi_device() and bootprio_find_usb() format target
+(a.k.a. SCSI ID) and lun in decimal, while QEMU uses hexadecimal.
+Bootorder list entries with target, lun > 9 aren't found (lucky case),
+or attributed to the wrong logical unit (unlucky case).
+
+The relevant spec[*] agrees with QEMU (and OVMF, for that matter).
+Change %d to %x.
+
+No actual impact on USB, because QEMU only uses LUN 0 there.
+
+RHBZ: https://bugzilla.redhat.com/show_bug.cgi?id=1096560
+
+[*] Open Firmware Recommended Practice: SCSI-3 Parallel Interface,
+Version 1, Section 3.1 Physical Address Formats and Representations
+http://www.openfirmware.org/1275/practice/spi/spi1_0.ps
+IEEE Standard for Boot (Initialization Configuration) Firmware: Core
+Requirements and Practices, IEEE Std 1275-1994, Annex E SCSI host
+adapter package class, section E.2.1 Physical address formats and
+representations
+
+Signed-off-by: Markus Armbruster <armbru@redhat.com>
+(cherry picked from commit 275672eb70efdf81c51b997d41a4409b404aa8f6)
+Signed-off-by: Markus Armbruster <armbru@pond.sub.org>
+---
+ src/boot.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
+---
+ src/boot.c |    4 ++--
+ 1 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/boot.c b/src/boot.c
+index 133e206..e60ed3e 100644
+--- a/src/boot.c
++++ b/src/boot.c
+@@ -145,7 +145,7 @@ int bootprio_find_scsi_device(struct pci_device *pci, int target, int lun)
+     // Find scsi drive - for example: /pci@i0cf8/scsi@5/channel@0/disk@1,0
+     char desc[256], *p;
+     p = build_pci_path(desc, sizeof(desc), "*", pci);
+-    snprintf(p, desc+sizeof(desc)-p, "/*@0/*@%d,%d", target, lun);
++    snprintf(p, desc+sizeof(desc)-p, "/*@0/*@%x,%x", target, lun);
+     return find_prio(desc);
+ }
+ 
+@@ -224,7 +224,7 @@ int bootprio_find_usb(struct usbdevice_s *usbdev, int lun)
+     char desc[256], *p;
+     p = build_pci_path(desc, sizeof(desc), "usb", usbdev->hub->cntl->pci);
+     p = build_usb_path(p, desc+sizeof(desc)-p, usbdev->hub);
+-    snprintf(p, desc+sizeof(desc)-p, "/storage@%x/*@0/*@0,%d"
++    snprintf(p, desc+sizeof(desc)-p, "/storage@%x/*@0/*@0,%x"
+              , usbdev->port+1, lun);
+     int ret = find_prio(desc);
+     if (ret >= 0)
+-- 
+1.7.1
+

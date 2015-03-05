@@ -1,7 +1,7 @@
-From 25c134c1c2e5966ed9ba604fb73e4c828131146f Mon Sep 17 00:00:00 2001
+From af34ffb86a1b8717e542edca97d7d96e6bd90f08 Mon Sep 17 00:00:00 2001
 From: Miroslav Rezanina <mrezanin@redhat.com>
 Date: Thu, 22 Aug 2013 12:06:40 +0200
-Subject: [PATCH 4/5] Place rpm version info into version banner
+Subject: Place rpm version info into version banner
 
 RH-Author: Miroslav Rezanina <mrezanin@redhat.com>
 Message-id: <1377173200-17433-1-git-send-email-mrezanin@redhat.com>
@@ -32,15 +32,17 @@ Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
  2 files changed, 2 insertions(+), 4 deletions(-)
 
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
----
- redhat/seabios.spec.template |    5 ++---
- tools/buildversion.sh        |    1 -
- 2 files changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/tools/buildversion.sh b/tools/buildversion.sh
-index c8c1725..395e6d6 100755
---- a/tools/buildversion.sh
-+++ b/tools/buildversion.sh
+Conflicts:
+	redhat/seabios.spec.template - We solved 1) in rebase commit
+---
+ scripts/buildversion.sh | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/scripts/buildversion.sh b/scripts/buildversion.sh
+index e5ce96c..338b7f0 100755
+--- a/scripts/buildversion.sh
++++ b/scripts/buildversion.sh
 @@ -11,7 +11,6 @@ elif [ -f .version ]; then
  else
      VERSION="?"
@@ -50,5 +52,5 @@ index c8c1725..395e6d6 100755
  
  # Build header file
 -- 
-1.7.1
+1.9.3
 

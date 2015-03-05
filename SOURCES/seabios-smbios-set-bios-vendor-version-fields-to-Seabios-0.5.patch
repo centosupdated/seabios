@@ -1,12 +1,12 @@
-From e56e4275b3c4e8af573e9beb4b8d45f303e05ecd Mon Sep 17 00:00:00 2001
+From 1141076a607c566707186d5e6e317d79b16b2661 Mon Sep 17 00:00:00 2001
 From: Gerd Hoffmann <kraxel@redhat.com>
-Date: Mon, 28 Jul 2014 12:29:01 +0200
+Date: Mon, 28 Jul 2014 12:14:11 +0200
 Subject: [PATCH] smbios: set bios vendor/version fields to Seabios/0.5.1
 
-Message-id: <1406550541-26947-2-git-send-email-kraxel@redhat.com>
-Patchwork-id: 60265
-O-Subject: [RHEL-7.0.z seabios PATCH 1/1] smbios: set bios vendor/version fields to Seabios/0.5.1
-Bugzilla: 1124216
+Message-id: <1406549651-26021-2-git-send-email-kraxel@redhat.com>
+Patchwork-id: 60264
+O-Subject: [RHEL-7.1 seabios PATCH 1/1] smbios: set bios vendor/version fields to Seabios/0.5.1
+Bugzilla: 1123299
 RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
 RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
 RH-Acked-by: Paolo Bonzini <pbonzini@redhat.com>
@@ -20,25 +20,21 @@ fill in the actual version information instead of the bogous 0.5.1
 which we are using here for backward compatibility reasons.
 
 Signed-off-by: Gerd Hoffmann <kraxel@redhat.com>
----
- src/smbios.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
 ---
- src/smbios.c |    4 ++--
+ src/fw/smbios.c |    4 ++--
  1 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/src/smbios.c b/src/smbios.c
-index 4e6df14..2ff4d98 100644
---- a/src/smbios.c
-+++ b/src/smbios.c
-@@ -110,8 +110,8 @@ smbios_init_type_0(void *start)
+diff --git a/src/fw/smbios.c b/src/fw/smbios.c
+index dba0541..465b9ee 100644
+--- a/src/fw/smbios.c
++++ b/src/fw/smbios.c
+@@ -174,8 +174,8 @@ smbios_init_type_0(void *start)
      p->header.length = sizeof(struct smbios_type_0);
      p->header.handle = 0;
  
--    load_str_field_with_default(0, vendor_str, CONFIG_APPNAME);
--    load_str_field_with_default(0, bios_version_str, CONFIG_APPNAME);
+-    load_str_field_with_default(0, vendor_str, BUILD_APPNAME);
+-    load_str_field_with_default(0, bios_version_str, BUILD_APPNAME);
 +    load_str_field_with_default(0, vendor_str, "Seabios");
 +    load_str_field_with_default(0, bios_version_str, "0.5.1");
  

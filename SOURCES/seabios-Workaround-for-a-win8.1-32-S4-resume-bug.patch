@@ -1,7 +1,7 @@
-From 5ce33ae3fd67eb576918f0b1a0e3a5df5715c7a4 Mon Sep 17 00:00:00 2001
+From ce6fabfc8e1d11c70d83404c56464252c6eacac6 Mon Sep 17 00:00:00 2001
 From: Radim Krcmar <rkrcmar@redhat.com>
 Date: Mon, 10 Mar 2014 15:14:27 +0100
-Subject: [PATCH] Workaround for a win8.1-32 S4 resume bug
+Subject: [PATCH 1/2] Workaround for a win8.1-32 S4 resume bug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -50,10 +50,10 @@ Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
  1 files changed, 7 insertions(+), 1 deletions(-)
 
 diff --git a/src/clock.c b/src/clock.c
-index 71b913e..e066ecf 100644
+index 9ab0ac0..456849e 100644
 --- a/src/clock.c
 +++ b/src/clock.c
-@@ -570,7 +570,13 @@ handle_08(void)
+@@ -289,7 +289,13 @@ handle_08(void)
      struct bregs br;
      memset(&br, 0, sizeof(br));
      br.flags = F_IF;
@@ -66,7 +66,7 @@ index 71b913e..e066ecf 100644
 +    else
 +        call16_int(0x1c, &br);
  
-     eoi_pic1();
+     pic_eoi1();
  }
 -- 
 1.7.1
