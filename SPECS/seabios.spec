@@ -1,6 +1,6 @@
 Name:           seabios
 Version:        1.7.5
-Release:        8%{?dist}
+Release:        11%{?dist}
 Summary:        Open-source legacy BIOS implementation
 
 Group:          Applications/Emulators
@@ -31,6 +31,16 @@ Patch4: seabios-smbios-set-bios-vendor-version-fields-to-Seabios-0.5.patch
 Patch5: seabios-Workaround-for-a-win8.1-32-S4-resume-bug.patch
 # For bz#1096560 - fail to assign correct order for the boot device in seabios as we specified the bootindex in qemu-kvm cli(under the same virtio-scsi-pci)
 Patch6: seabios-boot-Fix-boot-order-for-SCSI-target-lun-9.patch
+# For bz#841638 - Provide a platform agnostic approach to invoking the BIOS, boot menu, or other BIOS functions
+Patch7: seabios-boot.c-delay-exiting-boot-if-menu-key-is-ESC.patch
+# For bz#841638 - Provide a platform agnostic approach to invoking the BIOS, boot menu, or other BIOS functions
+Patch8: seabios-boot-switch-default-menu-key-to-ESC.patch
+# For bz#1235381 - RFE: configure guest NUMA node locality for guest PCI devices
+Patch9: seabios-fw-pci-scan-all-buses-if-extraroots-romfile-is-prese.patch
+# For bz#1235381 - RFE: configure guest NUMA node locality for guest PCI devices
+Patch10: seabios-fw-pci-map-memory-and-IO-regions-for-multiple-pci-ro.patch
+# For bz#1242968 - pci: support booting of devices behind PXB
+Patch11: seabios-bootorder-Update-extra-pci-root-buses-bootorder-form.patch
 
 BuildRequires: python iasl
 ExclusiveArch: x86_64 %{power64}
@@ -87,6 +97,11 @@ SeaVGABIOS is an open-source VGABIOS implementation.
 %patch4 -p1
 %patch5 -p1
 %patch6 -p1
+%patch7 -p1
+%patch8 -p1
+%patch9 -p1
+%patch10 -p1
+%patch11 -p1
 
 # Store version to be used
 echo "%{name}-%{version}-%release" > .version
@@ -141,6 +156,23 @@ install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 %endif
 
 %changelog
+* Wed Jul 15 2015 Yash Mankad <ymankad@redhat.com> - 1.7.5-11.el7
+- seabios-bootorder-Update-extra-pci-root-buses-bootorder-form.patch [bz#1242968]
+- Resolves: bz#1242968
+  (pci: support booting of devices behind PXB)
+
+* Tue Jul 07 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.7.5-10.el7
+- seabios-fw-pci-scan-all-buses-if-extraroots-romfile-is-prese.patch [bz#1235381]
+- seabios-fw-pci-map-memory-and-IO-regions-for-multiple-pci-ro.patch [bz#1235381]
+- Resolves: bz#1235381
+  (RFE: configure guest NUMA node locality for guest PCI devices)
+
+* Thu Apr 23 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.7.5-9.el7_1
+- seabios-boot.c-delay-exiting-boot-if-menu-key-is-ESC.patch [bz#841638]
+- seabios-boot-switch-default-menu-key-to-ESC.patch [bz#841638]
+- Resolves: bz#841638
+  (Provide a platform agnostic approach to invoking the BIOS, boot menu, or other BIOS functions)
+
 * Tue Jan 20 2015 Miroslav Rezanina <mrezanin@redhat.com> - 1.7.5-8.el7
 - seabios-turn-off-stack-switching-for-vgabios.patch [bz#1182634]
 - Resolves: bz#1182634
