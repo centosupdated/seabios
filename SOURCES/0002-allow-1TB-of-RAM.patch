@@ -1,4 +1,4 @@
-From f8461b3d0468a0ff2807ba1445513f3725ba350a Mon Sep 17 00:00:00 2001
+From 4fee214c41b11b72b3427fda18e9eac1ee647746 Mon Sep 17 00:00:00 2001
 From: Andrea Arcangeli <aarcange@redhat.com>
 Date: Tue, 8 Oct 2013 17:07:23 +0200
 Subject: allow >1TB of RAM
@@ -27,10 +27,10 @@ Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
  2 files changed, 8 insertions(+), 6 deletions(-)
 
 diff --git a/src/fw/paravirt.c b/src/fw/paravirt.c
-index db22ae8..34fd0ac 100644
+index 3fae13a..0ad2bd6 100644
 --- a/src/fw/paravirt.c
 +++ b/src/fw/paravirt.c
-@@ -334,9 +334,10 @@ qemu_cfg_e820(void)
+@@ -387,9 +387,10 @@ qemu_cfg_e820(void)
      }
  
      // Check for memory over 4Gig in cmos
@@ -42,7 +42,7 @@ index db22ae8..34fd0ac 100644
 +                | ((u64)rtc_read(CMOS_MEM_HIGHMEM_32) << 32)
 +                | ((u64)rtc_read(CMOS_MEM_HIGHMEM_40) << 40));
      RamSizeOver4G = high;
-     add_e820(0x100000000ull, high, E820_RAM);
+     e820_add(0x100000000ull, high, E820_RAM);
      dprintf(1, "RamSizeOver4G: 0x%016llx [cmos]\n", RamSizeOver4G);
 diff --git a/src/hw/rtc.h b/src/hw/rtc.h
 index 252e73a..c4369f8 100644
@@ -63,5 +63,5 @@ index 252e73a..c4369f8 100644
  
  // RTC register flags
 -- 
-1.9.3
+1.8.3.1
 

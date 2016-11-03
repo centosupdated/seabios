@@ -1,7 +1,7 @@
-From 1141076a607c566707186d5e6e317d79b16b2661 Mon Sep 17 00:00:00 2001
+From bf361def4623ac1942512f255e5c1450970b5092 Mon Sep 17 00:00:00 2001
 From: Gerd Hoffmann <kraxel@redhat.com>
 Date: Mon, 28 Jul 2014 12:14:11 +0200
-Subject: [PATCH] smbios: set bios vendor/version fields to Seabios/0.5.1
+Subject: smbios: set bios vendor/version fields to Seabios/0.5.1
 
 Message-id: <1406549651-26021-2-git-send-email-kraxel@redhat.com>
 Patchwork-id: 60264
@@ -22,11 +22,11 @@ which we are using here for backward compatibility reasons.
 Signed-off-by: Gerd Hoffmann <kraxel@redhat.com>
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
 ---
- src/fw/smbios.c |    4 ++--
- 1 files changed, 2 insertions(+), 2 deletions(-)
+ src/fw/smbios.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/fw/smbios.c b/src/fw/smbios.c
-index dba0541..465b9ee 100644
+index f3b5ad9..2770ff7 100644
 --- a/src/fw/smbios.c
 +++ b/src/fw/smbios.c
 @@ -174,8 +174,8 @@ smbios_init_type_0(void *start)
@@ -41,5 +41,5 @@ index dba0541..465b9ee 100644
      p->bios_starting_address_segment = 0xe800;
  
 -- 
-1.7.1
+1.8.3.1
 
