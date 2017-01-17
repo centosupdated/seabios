@@ -1,6 +1,6 @@
 Name:           seabios
 Version:        1.9.1
-Release:        5%{?dist}
+Release:        5%{?dist}.1
 Summary:        Open-source legacy BIOS implementation
 
 Group:          Applications/Emulators
@@ -29,6 +29,8 @@ Patch5: seabios-fw-pci-add-Q35-S3-support.patch
 Patch6: seabios-redhat-reserve-more-memory-on-fseg.patch
 # For bz#1373154 - Guest fails boot up with ivshmem-plain and virtio-pci device
 Patch7: seabios-pci-don-t-map-virtio-1.0-storage-devices-above-4G.patch
+# For bz#1392028 - [virtio-win][svvp][ws2016] cannot generate dump file when using nmi on ws2016 and win10-32/64
+Patch8: seabios-vgabios-Reorder-video-modes-to-work-around-a-Windows.patch
 BuildRequires: python iasl
 ExclusiveArch: x86_64 %{power64}
 
@@ -85,6 +87,7 @@ SeaVGABIOS is an open-source VGABIOS implementation.
 %patch5 -p1
 %patch6 -p1
 %patch7 -p1
+%patch8 -p1
 
 # Store version to be used
 
@@ -139,6 +142,11 @@ install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 %endif
 
 %changelog
+* Tue Nov 29 2016 Miroslav Rezanina <mrezanin@redhat.com> - 1.9.1-5.el7_3.1
+- seabios-vgabios-Reorder-video-modes-to-work-around-a-Windows.patch [bz#1392028]
+- Resolves: bz#1392028
+  ([virtio-win][svvp][ws2016] cannot generate dump file when using nmi on ws2016 and win10-32/64)
+
 * Thu Sep 15 2016 Miroslav Rezanina <mrezanin@redhat.com> - 1.9.1-5.el7
 - seabios-pci-don-t-map-virtio-1.0-storage-devices-above-4G.patch [bz#1373154]
 - Resolves: bz#1373154
