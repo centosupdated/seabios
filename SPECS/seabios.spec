@@ -1,6 +1,6 @@
 Name:           seabios
 Version:        1.9.1
-Release:        5%{?dist}.1
+Release:        5%{?dist}.2
 Summary:        Open-source legacy BIOS implementation
 
 Group:          Applications/Emulators
@@ -31,6 +31,14 @@ Patch6: seabios-redhat-reserve-more-memory-on-fseg.patch
 Patch7: seabios-pci-don-t-map-virtio-1.0-storage-devices-above-4G.patch
 # For bz#1392028 - [virtio-win][svvp][ws2016] cannot generate dump file when using nmi on ws2016 and win10-32/64
 Patch8: seabios-vgabios-Reorder-video-modes-to-work-around-a-Windows.patch
+# For bz#1400102 - decouple the SeaBIOS build from iasl
+Patch9: seabios-acpi_extract-Move-main-code-to-new-function-main.patch
+# For bz#1400102 - decouple the SeaBIOS build from iasl
+Patch10: seabios-acpi_extract-Make-the-generated-.hex-files-more-huma.patch
+# For bz#1400102 - decouple the SeaBIOS build from iasl
+Patch11: seabios-acpi_extract-Don-t-generate-unused-and-empty-q35-acp.patch
+# For bz#1400102 - decouple the SeaBIOS build from iasl
+Patch12: seabios-acpi-Don-t-build-SSDT-files-on-every-build-store-the.patch
 BuildRequires: python iasl
 ExclusiveArch: x86_64 %{power64}
 
@@ -88,6 +96,10 @@ SeaVGABIOS is an open-source VGABIOS implementation.
 %patch6 -p1
 %patch7 -p1
 %patch8 -p1
+%patch9 -p1
+%patch10 -p1
+%patch11 -p1
+%patch12 -p1
 
 # Store version to be used
 
@@ -142,6 +154,14 @@ install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 %endif
 
 %changelog
+* Fri Feb 10 2017 Miroslav Rezanina <mrezanin@redhat.com> - 1.9.1-5.el7_3.2
+- seabios-acpi_extract-Move-main-code-to-new-function-main.patch [bz#1400102]
+- seabios-acpi_extract-Make-the-generated-.hex-files-more-huma.patch [bz#1400102]
+- seabios-acpi_extract-Don-t-generate-unused-and-empty-q35-acp.patch [bz#1400102]
+- seabios-acpi-Don-t-build-SSDT-files-on-every-build-store-the.patch [bz#1400102]
+- Resolves: bz#1400102
+  (decouple the SeaBIOS build from iasl)
+
 * Tue Nov 29 2016 Miroslav Rezanina <mrezanin@redhat.com> - 1.9.1-5.el7_3.1
 - seabios-vgabios-Reorder-video-modes-to-work-around-a-Windows.patch [bz#1392028]
 - Resolves: bz#1392028
