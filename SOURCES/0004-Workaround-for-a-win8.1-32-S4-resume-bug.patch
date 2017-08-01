@@ -1,4 +1,4 @@
-From aa1c26538deecfd820b7da9b3be09ebc20b7fef9 Mon Sep 17 00:00:00 2001
+From 18be18890b42ad842b421bc82af75a86eae5580a Mon Sep 17 00:00:00 2001
 From: Radim Krcmar <rkrcmar@redhat.com>
 Date: Mon, 10 Mar 2014 15:14:27 +0100
 Subject: Workaround for a win8.1-32 S4 resume bug
@@ -45,6 +45,7 @@ Signed-off-by: Radim Krčmář <rkrcmar@redhat.com>
  1 file changed, 7 insertions(+), 1 deletion(-)
 
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
+(cherry picked from commit aa1c26538deecfd820b7da9b3be09ebc20b7fef9)
 ---
  src/clock.c | 8 +++++++-
  1 file changed, 7 insertions(+), 1 deletion(-)
