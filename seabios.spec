@@ -3,29 +3,32 @@
 %endif
 
 Name:           seabios
-Version:        1.12.0
-Release:        2%{?dist}
+Version:        1.12.1
+Release:        1%{?dist}
 Summary:        Open-source legacy BIOS implementation
 
 License:        LGPLv3
 URL:            http://www.coreboot.org/SeaBIOS
 
-Source0:        http://code.coreboot.org/p/seabios/downloads/get/%{name}-%{version}.tar.gz
+#Source0:        http://code.coreboot.org/p/seabios/downloads/get/{name}-{version}.tar.gz
+Source0:        %{name}-%{version}.tar.xz
 
 Patch0001:      0001-Workaround-for-a-win8.1-32-S4-resume-bug.patch
 Patch0002:      0002-reserve-more-memory-on-fseg.patch
 Patch0003:      0003-vgabios-Reorder-video-modes-to-work-around-a-Windows.patch
 
-Source10:       config.vga.cirrus
-Source11:       config.vga.isavga
-Source12:       config.vga.qxl
-Source13:       config.vga.stdvga
-Source14:       config.vga.vmware
+Source10:       config.vga-cirrus
+Source11:       config.vga-isavga
+Source12:       config.vga-qxl
+Source13:       config.vga-stdvga
+Source14:       config.vga-vmware
 Source15:       config.csm
 Source16:       config.coreboot
 Source17:       config.seabios-128k
 Source18:       config.seabios-256k
-Source19:       config.vga.virtio
+Source19:       config.vga-virtio
+Source20:       config.vga-ramfb
+Source21:       config.vga-bochs-display
 
 BuildRequires: gcc
 BuildRequires: python3 iasl
@@ -121,9 +124,9 @@ build_bios %{_sourcedir}/config.coreboot bios.bin.elf bios-coreboot.bin
 %endif
 
 # seavgabios
-%global vgaconfigs cirrus isavga qxl stdvga vmware virtio
+%global vgaconfigs bochs-display cirrus isavga qxl stdvga ramfb vmware virtio
 for config in %{vgaconfigs}; do
-    build_bios %{_sourcedir}/config.vga.${config} \
+    build_bios %{_sourcedir}/config.vga-${config} \
                vgabios.bin vgabios-${config}.bin out/vgabios.bin
 done
 
@@ -154,6 +157,9 @@ install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 
 
 %changelog
+* Wed Mar 27 2019 Cole Robinson <aintdiscole@gmail.com> - 1.12.1-1
+- Update to 1.12.1 for qemu 4.0
+
 * Sat Feb 02 2019 Fedora Release Engineering <releng@fedoraproject.org> - 1.12.0-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
 
