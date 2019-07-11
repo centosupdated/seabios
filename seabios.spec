@@ -4,7 +4,7 @@
 
 Name:           seabios
 Version:        1.12.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Open-source legacy BIOS implementation
 
 License:        LGPLv3
@@ -158,6 +158,9 @@ install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 
 
 %changelog
+* Thu Jul 11 2019 Cole Robinson <aintdiscole@gmail.com> - 1.12.1-2
+- Add config.vga-ati from qemu 4.1
+
 * Wed Mar 27 2019 Cole Robinson <aintdiscole@gmail.com> - 1.12.1-1
 - Update to 1.12.1 for qemu 4.0
 
