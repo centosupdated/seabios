@@ -136,10 +136,10 @@ install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 
 
 %changelog
-* Sun Jun 30 2019 Danilo de Paula <ddepaula@redhat.com> - 1.11.1-4
+* Fri Jun 28 2019 Danilo de Paula <ddepaula@redhat.com> - 1.11.1-4
 - Rebuild all virt packages to fix RHEL's upgrade path
-- Resolves: rhbz#1696354
-  (Ensure modular RPM upgrade path [ZStream Clone] [rhel-8.0.0.z])
+- Resolves: rhbz#1695587
+  (Ensure modular RPM upgrade path)
 
 * Fri Dec 07 2018 Danilo C. L. de Paula <ddepaula@redhat.com> - 1.11.1-3.el8
 - Resolves: bz#1613465
