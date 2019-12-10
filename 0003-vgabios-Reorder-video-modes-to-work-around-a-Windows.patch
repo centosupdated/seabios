@@ -33,18 +33,15 @@ generate crash dumps.
 
 Signed-off-by: Ladi Prosek <lprosek@redhat.com>
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
----
- vgasrc/bochsvga.c | 39 ++++++++++++++++++++-------------------
- 1 file changed, 20 insertions(+), 19 deletions(-)
 
-diff --git a/vgasrc/bochsvga.c b/vgasrc/bochsvga.c
-index ec5d101..c5d1511 100644
---- a/vgasrc/bochsvga.c
-+++ b/vgasrc/bochsvga.c
-@@ -28,6 +28,25 @@ static struct bochsvga_mode
-     u16 mode;
-     struct vgamode_s info;
- } bochsvga_modes[] VAR16 = {
+diff --git a/vgasrc/svgamodes.c b/vgasrc/svgamodes.c
+index 6e494c7..008f1b9 100644
+--- a/vgasrc/svgamodes.c
++++ b/vgasrc/svgamodes.c
+@@ -12,6 +12,25 @@
+ #include "svgamodes.h"
+ 
+ struct generic_svga_mode svga_modes[] VAR16 = {
 +    /* 32 bpp BOCHS modes */
 +    { 0x140, { MM_DIRECT, 320,  200,  32, 8, 16, SEG_GRAPH } },
 +    { 0x141, { MM_DIRECT, 640,  400,  32, 8, 16, SEG_GRAPH } },
@@ -67,11 +64,10 @@ index ec5d101..c5d1511 100644
      /* standard modes */
      { 0x100, { MM_PACKED, 640,  400,  8,  8, 16, SEG_GRAPH } },
      { 0x101, { MM_PACKED, 640,  480,  8,  8, 16, SEG_GRAPH } },
-@@ -56,50 +75,32 @@ static struct bochsvga_mode
-     { 0x11D, { MM_DIRECT, 1600, 1200, 15, 8, 16, SEG_GRAPH } },
+@@ -41,49 +60,32 @@ struct generic_svga_mode svga_modes[] VAR16 = {
      { 0x11E, { MM_DIRECT, 1600, 1200, 16, 8, 16, SEG_GRAPH } },
      { 0x11F, { MM_DIRECT, 1600, 1200, 24, 8, 16, SEG_GRAPH } },
--    /* BOCHS modes */
+     /* other modes */
 -    { 0x140, { MM_DIRECT, 320,  200,  32, 8, 16, SEG_GRAPH } },
 -    { 0x141, { MM_DIRECT, 640,  400,  32, 8, 16, SEG_GRAPH } },
 -    { 0x142, { MM_DIRECT, 640,  480,  32, 8, 16, SEG_GRAPH } },
@@ -116,9 +112,6 @@ index ec5d101..c5d1511 100644
      { 0x190, { MM_DIRECT, 1920, 1080, 16, 8, 16, SEG_GRAPH } },
      { 0x191, { MM_DIRECT, 1920, 1080, 24, 8, 16, SEG_GRAPH } },
 -    { 0x192, { MM_DIRECT, 1920, 1080, 32, 8, 16, SEG_GRAPH } },
- };
  
- static int dispi_found VAR16 = 0;
--- 
-1.8.3.1
-
+     /* custom resolutions for 16:9 displays */
+     { 0x193, { MM_DIRECT, 1600,  900, 16, 8, 16, SEG_GRAPH } },

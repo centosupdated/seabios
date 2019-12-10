@@ -3,15 +3,15 @@
 %endif
 
 Name:           seabios
-Version:        1.12.1
-Release:        3%{?dist}
+Version:        1.13.0
+Release:        1%{?dist}
 Summary:        Open-source legacy BIOS implementation
 
 License:        LGPLv3
 URL:            http://www.coreboot.org/SeaBIOS
 
-#Source0:        http://code.coreboot.org/p/seabios/downloads/get/{name}-{version}.tar.gz
-Source0:        %{name}-%{version}.tar.xz
+Source0:        http://code.coreboot.org/p/seabios/downloads/get/%{name}-%{version}.tar.gz
+#Source0:       %%{name}-%%{version}.tar.xz
 
 Patch0001:      0001-Workaround-for-a-win8.1-32-S4-resume-bug.patch
 Patch0002:      0002-reserve-more-memory-on-fseg.patch
@@ -158,6 +158,9 @@ install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 
 
 %changelog
+* Mon Dec 09 2019 Cole Robinson <aintdiscole@gmail.com> - 1.13.0-1
+- Update to 1.13.0
+
 * Fri Jul 26 2019 Fedora Release Engineering <releng@fedoraproject.org> - 1.12.1-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_31_Mass_Rebuild
 
