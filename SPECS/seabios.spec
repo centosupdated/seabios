@@ -1,6 +1,6 @@
 Name:           seabios
 Version:        1.11.1
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Open-source legacy BIOS implementation
 
 Group:          Applications/Emulators
@@ -136,6 +136,11 @@ install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 
 
 %changelog
+* Fri Jun 28 2019 Danilo de Paula <ddepaula@redhat.com> - 1.11.1-4
+- Rebuild all virt packages to fix RHEL's upgrade path
+- Resolves: rhbz#1695587
+  (Ensure modular RPM upgrade path)
+
 * Fri Dec 07 2018 Danilo C. L. de Paula <ddepaula@redhat.com> - 1.11.1-3.el8
 - Resolves: bz#1613465
   (Fix seabios package)
