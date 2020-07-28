@@ -1,4 +1,4 @@
-From 60858d89551b29bcfe595f60f9cb518e55a915fe Mon Sep 17 00:00:00 2001
+From e65a8cab8ed866690d1a229e97c1e8ee0369cd72 Mon Sep 17 00:00:00 2001
 From: Gerd Hoffmann <kraxel@redhat.com>
 Date: Mon, 28 Jul 2014 12:14:11 +0200
 Subject: smbios: set bios vendor/version fields to Seabios/0.5.1
@@ -27,7 +27,7 @@ Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/fw/smbios.c b/src/fw/smbios.c
-index f3b5ad9..2770ff7 100644
+index 62a563b..4dc1737 100644
 --- a/src/fw/smbios.c
 +++ b/src/fw/smbios.c
 @@ -174,8 +174,8 @@ smbios_init_type_0(void *start)
