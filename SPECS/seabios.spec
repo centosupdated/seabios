@@ -1,18 +1,20 @@
 Name:           seabios
-Version:        1.11.1
-Release:        4%{?dist}
+Version:        1.13.0
+Release:        2%{?dist}
 Summary:        Open-source legacy BIOS implementation
 
 Group:          Applications/Emulators
 License:        LGPLv3
 URL:            https://www.coreboot.org/SeaBIOS
 
-Source0:        https://code.coreboot.org/p/seabios/downloads/get/seabios-1.11.1.tar.gz
+Source0:        https://code.coreboot.org/p/seabios/downloads/get/seabios-1.13.0.tar.gz
 
 Source10:       config.vga.cirrus
 Source11:       config.vga.qxl
 Source12:       config.vga.stdvga
 Source13:       config.vga.virtio
+Source14:       config.vga.ramfb
+Source15:       config.vga.bochs-display
 
 Source20:       config.seabios-128k
 Source21:       config.seabios-256k
@@ -21,7 +23,8 @@ Patch0002: 0002-allow-1TB-of-RAM.patch
 Patch0003: 0003-smbios-set-bios-vendor-version-fields-to-Seabios-0.5.patch
 Patch0004: 0004-Workaround-for-a-win8.1-32-S4-resume-bug.patch
 Patch0005: 0005-redhat-reserve-more-memory-on-fseg.patch
-Patch0006: 0006-vgabios-Reorder-video-modes-to-work-around-a-Windows.patch
+# For bz#1847959 - novnc working in grayscale and low resolution after upgrade to OSP15/OSP16
+Patch6: seabios-vga-fix-cirrus-bios.patch
 
 BuildRequires: python3 iasl
 ExclusiveArch: x86_64 %{power64}
@@ -77,7 +80,7 @@ SeaVGABIOS is an open-source VGABIOS implementation.
 %patch0003 -p1
 %patch0004 -p1
 %patch0005 -p1
-%patch0006 -p1
+%patch6 -p1
 
 %build
 %ifarch x86_64
@@ -104,7 +107,7 @@ build_bios %{_sourcedir}/config.seabios-256k bios.bin bios-256k.bin
 
 
 # seavgabios
-%global vgaconfigs cirrus qxl stdvga virtio
+%global vgaconfigs cirrus qxl stdvga virtio ramfb bochs-display
 for config in %{vgaconfigs}; do
     build_bios %{_sourcedir}/config.vga.${config} \
                vgabios.bin vgabios-${config}.bin out/vgabios.bin
@@ -136,6 +139,14 @@ install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 
 
 %changelog
+* Mon Jul 13 2020 Danilo C. L. de Paula <ddepaula@redhat.com> - 1.13.0
+- Resolves: bz#1844296
+(Upgrade components in virt:rhel module:stream for RHEL-8.3 release)
+
+* Mon Apr 27 2020 Danilo C. L. de Paula <ddepaula@redhat.com> - 1.13.0
+- Resolves: bz#1810193
+  (Upgrade components in virt:rhel module:stream for RHEL-8.3 release)
+
 * Fri Jun 28 2019 Danilo de Paula <ddepaula@redhat.com> - 1.11.1-4
 - Rebuild all virt packages to fix RHEL's upgrade path
 - Resolves: rhbz#1695587
