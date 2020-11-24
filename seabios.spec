@@ -29,6 +29,7 @@ Source19:       config.vga-virtio
 Source20:       config.vga-ramfb
 Source21:       config.vga-bochs-display
 Source22:       config.vga-ati
+Source23:       config.seabios-microvm
 
 BuildRequires: gcc
 BuildRequires: python3 iasl
