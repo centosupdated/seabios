@@ -3,15 +3,14 @@
 %endif
 
 Name:           seabios
-Version:        1.13.0
-Release:        3%{?dist}
+Version:        1.14.0
+Release:        1%{?dist}
 Summary:        Open-source legacy BIOS implementation
 
 License:        LGPLv3
 URL:            http://www.coreboot.org/SeaBIOS
 
 Source0:        http://code.coreboot.org/p/seabios/downloads/get/%{name}-%{version}.tar.gz
-#Source0:       %%{name}-%%{version}.tar.xz
 
 Patch0001:      0001-Workaround-for-a-win8.1-32-S4-resume-bug.patch
 Patch0002:      0002-reserve-more-memory-on-fseg.patch
@@ -79,7 +78,6 @@ that a typical x86 proprietary BIOS implements.
 %package -n seavgabios-bin
 Summary: Seavgabios for x86
 Buildarch: noarch
-Obsoletes: vgabios
 
 %description -n seavgabios-bin
 SeaVGABIOS is an open-source VGABIOS implementation.
@@ -90,6 +88,7 @@ SeaVGABIOS is an open-source VGABIOS implementation.
 %autopatch -p1
 
 %build
+%define _lto_cflags %{nil}
 export CFLAGS="$RPM_OPT_FLAGS"
 mkdir binaries
 
@@ -119,6 +118,7 @@ build_bios() {
 # seabios
 build_bios %{_sourcedir}/config.seabios-128k bios.bin bios.bin
 build_bios %{_sourcedir}/config.seabios-256k bios.bin bios-256k.bin
+build_bios %{_sourcedir}/config.seabios-microvm bios.bin bios-microvm.bin
 %if 0%{?fedora:1}
 build_bios %{_sourcedir}/config.csm Csm16.bin bios-csm.bin
 build_bios %{_sourcedir}/config.coreboot bios.bin.elf bios-coreboot.bin
@@ -158,6 +158,9 @@ install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 
 
 %changelog
+* Tue Nov 24 2020 Cole Robinson <aintdiscole@gmail.com> - 1.14.0-1
+- Update to 1.14.0
+
 * Wed Jul 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.13.0-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
 
