@@ -31,6 +31,7 @@ Source21:       config.vga-bochs-display
 Source22:       config.vga-ati
 Source23:       config.seabios-microvm
 
+BuildRequires: make
 BuildRequires: gcc
 BuildRequires: python3 iasl
 %if 0%{?cross:1}
