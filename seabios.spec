@@ -4,7 +4,7 @@
 
 Name:           seabios
 Version:        1.14.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Open-source legacy BIOS implementation
 
 License:        LGPLv3
@@ -15,6 +15,8 @@ Source0:        http://code.coreboot.org/p/seabios/downloads/get/%{name}-%{versi
 Patch0001:      0001-Workaround-for-a-win8.1-32-S4-resume-bug.patch
 Patch0002:      0002-reserve-more-memory-on-fseg.patch
 Patch0003:      0003-vgabios-Reorder-video-modes-to-work-around-a-Windows.patch
+Patch0004:      0004-nvme-Record-maximum-allowed-request-size.patch
+Patch0005:      0005-nvme-improve-namespace-allocation.patch
 
 Source10:       config.vga-cirrus
 Source11:       config.vga-isavga
@@ -160,6 +162,9 @@ install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 
 
 %changelog
+* Wed Jun 02 2021 Cole Robinson <crobinso@redhat.com> - 1.14.0-3
+- Fix boot from nvme (bz 1963255)
+
 * Wed Jan 27 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.14.0-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
 
