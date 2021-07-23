@@ -4,7 +4,7 @@
 
 Name:           seabios
 Version:        1.14.0
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Open-source legacy BIOS implementation
 
 License:        LGPLv3
@@ -163,6 +163,9 @@ install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 
 
 %changelog
+* Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.14.0-5
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
+
 * Fri Jun 18 2021 Cole Robinson <crobinso@redhat.com> - 1.14.0-4
 - Install vgabios-ati and bios-microvm
 
