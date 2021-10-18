@@ -1,4 +1,4 @@
-From 54157a3e683d10137a80d2ac85a6aacfaa3f4020 Mon Sep 17 00:00:00 2001
+From 92889386425bab008397e6a48ab922d635b495f6 Mon Sep 17 00:00:00 2001
 From: Andrea Arcangeli <aarcange@redhat.com>
 Date: Tue, 8 Oct 2013 17:07:23 +0200
 Subject: allow >1TB of RAM
@@ -28,10 +28,10 @@ Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
  2 files changed, 8 insertions(+), 6 deletions(-)
 
 diff --git a/src/fw/paravirt.c b/src/fw/paravirt.c
-index 4fcd8f5..d1d01fa 100644
+index fba4e52..090d655 100644
 --- a/src/fw/paravirt.c
 +++ b/src/fw/paravirt.c
-@@ -495,9 +495,10 @@ qemu_cfg_e820(void)
+@@ -516,9 +516,10 @@ qemu_cfg_e820(void)
      }
  
      // Check for memory over 4Gig in cmos
