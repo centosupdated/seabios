@@ -3,8 +3,8 @@
 %endif
 
 Name:           seabios
-Version:        1.14.0
-Release:        6%{?dist}
+Version:        1.15.0
+Release:        1%{?dist}
 Summary:        Open-source legacy BIOS implementation
 
 License:        LGPLv3
@@ -13,11 +13,7 @@ URL:            http://www.coreboot.org/SeaBIOS
 Source0:        http://code.coreboot.org/p/seabios/downloads/get/%{name}-%{version}.tar.gz
 
 Patch0001:      0001-Workaround-for-a-win8.1-32-S4-resume-bug.patch
-Patch0002:      0002-reserve-more-memory-on-fseg.patch
 Patch0003:      0003-vgabios-Reorder-video-modes-to-work-around-a-Windows.patch
-Patch0004:      0004-nvme-Record-maximum-allowed-request-size.patch
-Patch0005:      0005-nvme-improve-namespace-allocation.patch
-Patch0006:      0006-vgasrc-ignore-.node.gnu.property-binutils-2.36-suppo.patch
 
 Source10:       config.vga-cirrus
 Source11:       config.vga-isavga
@@ -164,6 +160,9 @@ install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 
 
 %changelog
+* Wed Dec 08 2021 Gerd Hoffmann <kraxel@redhat.com> - 1.15.0-1
+- Update to 1.15.0
+
 * Thu Oct 07 2021 Cole Robinson <crobinso@redhat.com> - 1.14.0-6
 - Fix build with binutils 2.36
 
