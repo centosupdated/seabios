@@ -1,4 +1,4 @@
-From d320b19cacb31ca9154682d623dd004eb0681843 Mon Sep 17 00:00:00 2001
+From 10883a49e78ba83e3667e4386b8f11b4aa18ddb2 Mon Sep 17 00:00:00 2001
 From: Radim Krcmar <rkrcmar@redhat.com>
 Date: Mon, 10 Mar 2014 15:14:27 +0100
 Subject: Workaround for a win8.1-32 S4 resume bug
@@ -41,7 +41,7 @@ Signed-off-by: Radim Krčmář <rkrcmar@redhat.com>
  1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/src/clock.c b/src/clock.c
-index e44e112..298a722 100644
+index e44e1120..298a7229 100644
 --- a/src/clock.c
 +++ b/src/clock.c
 @@ -309,7 +309,13 @@ handle_08(void)
@@ -60,5 +60,5 @@ index e44e112..298a722 100644
      pic_eoi1();
  }
 -- 
-2.18.4
+2.27.0
 

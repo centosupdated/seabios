@@ -1,23 +1,20 @@
 Name:           seabios
-Version:        1.14.0
-Release:        7%{?dist}
+Version:        1.15.0
+Release:        1%{?dist}
 Summary:        Open-source legacy BIOS implementation
 
 License:        LGPLv3
 URL:            https://www.coreboot.org/SeaBIOS
 
-Source0:        https://code.coreboot.org/p/seabios/downloads/get/seabios-1.14.0.tar.gz
+Source0:        https://code.coreboot.org/p/seabios/downloads/get/seabios-1.15.0.tar.gz
 
 Patch0002: 0002-Workaround-for-a-win8.1-32-S4-resume-bug.patch
-Patch0003: 0003-redhat-reserve-more-memory-on-fseg.patch
-Patch0004: 0004-vgabios-Reorder-video-modes-to-work-around-a-Windows.patch
-
-# Source-git patches
+Patch0003: 0003-pci-let-firmware-reserve-IO-for-pcie-pci-bridge.patch
+Patch0004: 0004-pci-reserve-resources-for-pcie-pci-bridge-to-fix-reg.patch
 
 Source10:       config.vga-cirrus
 Source12:       config.vga-qxl
 Source13:       config.vga-stdvga
-Source17:       config.seabios-128k
 Source18:       config.seabios-256k
 Source19:       config.vga-virtio
 Source20:       config.vga-ramfb
@@ -107,7 +104,6 @@ build_bios() {
 }
 
 # seabios
-build_bios %{_sourcedir}/config.seabios-128k bios.bin bios.bin
 build_bios %{_sourcedir}/config.seabios-256k bios.bin bios-256k.bin
 
 
@@ -122,7 +118,6 @@ done
 %install
 mkdir -p $RPM_BUILD_ROOT%{_datadir}/seabios
 mkdir -p $RPM_BUILD_ROOT%{_datadir}/seavgabios
-install -m 0644 binaries/bios.bin $RPM_BUILD_ROOT%{_datadir}/seabios/bios.bin
 install -m 0644 binaries/bios-256k.bin $RPM_BUILD_ROOT%{_datadir}/seabios/bios-256k.bin
 install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 
@@ -140,6 +135,16 @@ install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 %{_datadir}/seavgabios/vgabios*.bin
 
 %changelog
+* Fri Dec 17 2021 Miroslav Rezanina <mrezanin@redhat.com> - 1.15.0-1
+- Rebase to seabios to 1.15.0 [bz#2018393]
+- 0003-pci-let-firmware-reserve-IO-for-pcie-pci-bridge.patch [bz#2001732]
+- 0004-pci-reserve-resources-for-pcie-pci-bridge-to-fix-reg.patch [bz#2001732] 
+- Resolves: bz#2018393
+  ([rebase] update seabios to nov '21 release)
+- Resolves: bz#2001732
+  ([virtual network][qemu-6.1.0-1] Fail to hotplug nic with rtl8139 driver)
+
+
 * Wed Sep 15 2021 Miroslav Rezanina <mrezanin@redhat.com> - 1.14.0-7
 - seabios-Drop-fedora-bits-they-are-not-tested-and-currently-f.patch [bz#2004169]
 - seabios-Disable-TPM-support.patch [bz#2004169]
