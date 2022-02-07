@@ -1,4 +1,4 @@
-From 92889386425bab008397e6a48ab922d635b495f6 Mon Sep 17 00:00:00 2001
+From 0dea1df1f9b9a64bd9e71dd1a7b4c6cc9962afa0 Mon Sep 17 00:00:00 2001
 From: Andrea Arcangeli <aarcange@redhat.com>
 Date: Tue, 8 Oct 2013 17:07:23 +0200
 Subject: allow >1TB of RAM
@@ -64,5 +64,5 @@ index 252e73a..c4369f8 100644
  
  // RTC register flags
 -- 
-1.8.3.1
+2.27.0
 

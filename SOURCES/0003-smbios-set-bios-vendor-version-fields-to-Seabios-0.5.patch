@@ -1,4 +1,4 @@
-From f82eb7cc578ec3496a05c435bdf6b571ec92d07a Mon Sep 17 00:00:00 2001
+From cc21704fcfbc62af6789e1362eb05a2dc2b56cbf Mon Sep 17 00:00:00 2001
 From: Gerd Hoffmann <kraxel@redhat.com>
 Date: Mon, 28 Jul 2014 12:14:11 +0200
 Subject: smbios: set bios vendor/version fields to Seabios/0.5.1
@@ -42,5 +42,5 @@ index 62a563b..4dc1737 100644
      p->bios_starting_address_segment = 0xe800;
  
 -- 
-1.8.3.1
+2.27.0
 
