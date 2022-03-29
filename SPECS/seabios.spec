@@ -1,13 +1,13 @@
 Name:           seabios
-Version:        1.13.0
-Release:        2%{?dist}
+Version:        1.15.0
+Release:        1%{?dist}
 Summary:        Open-source legacy BIOS implementation
 
 Group:          Applications/Emulators
 License:        LGPLv3
 URL:            https://www.coreboot.org/SeaBIOS
 
-Source0:        https://code.coreboot.org/p/seabios/downloads/get/seabios-1.13.0.tar.gz
+Source0:        https://code.coreboot.org/p/seabios/downloads/get/seabios-1.15.0.tar.gz
 
 Source10:       config.vga.cirrus
 Source11:       config.vga.qxl
@@ -22,9 +22,8 @@ Source21:       config.seabios-256k
 Patch0002: 0002-allow-1TB-of-RAM.patch
 Patch0003: 0003-smbios-set-bios-vendor-version-fields-to-Seabios-0.5.patch
 Patch0004: 0004-Workaround-for-a-win8.1-32-S4-resume-bug.patch
-Patch0005: 0005-redhat-reserve-more-memory-on-fseg.patch
-# For bz#1847959 - novnc working in grayscale and low resolution after upgrade to OSP15/OSP16
-Patch6: seabios-vga-fix-cirrus-bios.patch
+Patch0005: 0005-pci-let-firmware-reserve-IO-for-pcie-pci-bridge.patch
+Patch0006: 0006-pci-reserve-resources-for-pcie-pci-bridge-to-fix-reg.patch
 
 BuildRequires: python3 iasl
 ExclusiveArch: x86_64 %{power64}
@@ -80,7 +79,7 @@ SeaVGABIOS is an open-source VGABIOS implementation.
 %patch0003 -p1
 %patch0004 -p1
 %patch0005 -p1
-%patch6 -p1
+%patch0006 -p1
 
 %build
 %ifarch x86_64
@@ -139,18 +138,46 @@ install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 
 
 %changelog
-* Mon Jul 13 2020 Danilo C. L. de Paula <ddepaula@redhat.com> - 1.13.0
-- Resolves: bz#1844296
-(Upgrade components in virt:rhel module:stream for RHEL-8.3 release)
+* Thu Dec 16 2021 Jon Maloy <jmaloy@redhat.com> - 1.15.0-1.el8
+- Rebase to 1.15 (bz#2018392)
+- Resolves: bz#2018392
 
-* Mon Apr 27 2020 Danilo C. L. de Paula <ddepaula@redhat.com> - 1.13.0
-- Resolves: bz#1810193
-  (Upgrade components in virt:rhel module:stream for RHEL-8.3 release)
+* Thu Dec 16 2021 Jon Maloy <jmaloy@redhat.com> - 1.15.0-1.el8
+- pci-reserve-resources-for-pcie-pci-bridge-to-fix-reg.patch [bz#2001921]
+- pci: let firmware reserve IO for pcie-pci-bridge.patch [bz#2001921]
+- Resolves: bz#2001921
 
-* Fri Jun 28 2019 Danilo de Paula <ddepaula@redhat.com> - 1.11.1-4
-- Rebuild all virt packages to fix RHEL's upgrade path
-- Resolves: rhbz#1695587
-  (Ensure modular RPM upgrade path)
+* Tue Aug 11 2020 Miroslav Rezanina <mrezanin@redhat.com> - 1.14.0-1.el8
+- Rebase to 1.14 (bz#1809772)
+- Resolves: bz#1809772
+  (rebase seabios for RHEL AV-8.3.0)
+
+* Tue Jan 21 2020 Miroslav Rezanina <mrezanin@redhat.com> - 1.13.0-1.el8
+- Rebase to 1.13 (bz#1793377)
+- Resolves: bz#1793377
+  (rebase seabios to 1.13)
+
+* Tue Aug 20 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 1.12.0-5.el8
+- seabios-add-get_keystroke_full-helper.patch [bz#1693031]
+- seabios-bootmenu-add-support-for-more-than-9-entries.patch [bz#1693031]
+- Resolves: bz#1693031
+  (On systems with more than 10 available boot devices, keys are uninintuitive)
+
+* Fri Aug 02 2019 Danilo Cesar Lemes de Paula <ddepaula@redhat.com> - 1.12.0-4.el8
+- seabios-tpm-Check-for-TPM-related-ACPI-tables-before-attempt.patch [bz#1705212]
+- seabios-usb-ehci-Clear-pipe-token-on-pipe-reallocate.patch [bz#1705212]
+- Resolves: bz#1705212
+  (Backport 1.12.1 patches to RHEL-AV 8.1.0)
+
+* Tue Jul 09 2019 Miroslav Rezanina <mrezanin@redhat.com> - 1.12.0-3.el8
+- seabios-rh-add-configs-for-ramfb-and-bochs-display.patch [bz#1724098]
+- Resolves: bz#1724098
+  (enable device: bochs-display (seabios))
+
+* Mon Jan 21 2019 Miroslav Rezanina <mrezanin@redhat.com> - 1.12.0-1.el8
+- Rebase to 1.12.0 [bz#1666134]
+- Resolves: bz#1666134
+  (Rebase seabios for RHEL-AV release in virt:8.0.0 stream)
 
 * Fri Dec 07 2018 Danilo C. L. de Paula <ddepaula@redhat.com> - 1.11.1-3.el8
 - Resolves: bz#1613465
