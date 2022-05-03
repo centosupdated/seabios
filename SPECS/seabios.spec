@@ -1,5 +1,5 @@
 Name:           seabios
-Version:        1.15.0
+Version:        1.16.0
 Release:        1%{?dist}
 Summary:        Open-source legacy BIOS implementation
 
@@ -7,7 +7,7 @@ Group:          Applications/Emulators
 License:        LGPLv3
 URL:            https://www.coreboot.org/SeaBIOS
 
-Source0:        https://code.coreboot.org/p/seabios/downloads/get/seabios-1.15.0.tar.gz
+Source0:        https://code.coreboot.org/p/seabios/downloads/get/seabios-1.16.0.tar.gz
 
 Source10:       config.vga.cirrus
 Source11:       config.vga.qxl
@@ -22,8 +22,6 @@ Source21:       config.seabios-256k
 Patch0002: 0002-allow-1TB-of-RAM.patch
 Patch0003: 0003-smbios-set-bios-vendor-version-fields-to-Seabios-0.5.patch
 Patch0004: 0004-Workaround-for-a-win8.1-32-S4-resume-bug.patch
-Patch0005: 0005-pci-let-firmware-reserve-IO-for-pcie-pci-bridge.patch
-Patch0006: 0006-pci-reserve-resources-for-pcie-pci-bridge-to-fix-reg.patch
 
 BuildRequires: python3 iasl
 ExclusiveArch: x86_64 %{power64}
@@ -78,8 +76,6 @@ SeaVGABIOS is an open-source VGABIOS implementation.
 %patch0002 -p1
 %patch0003 -p1
 %patch0004 -p1
-%patch0005 -p1
-%patch0006 -p1
 
 %build
 %ifarch x86_64
@@ -138,6 +134,11 @@ install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 
 
 %changelog
+* Tue Apr 26 2022 Paweł Poławski <ppolawsk@redhat.com> - 1.16.0-1
+- Rebase to upstream 1.16 tag [bz#2066828]
+- Resolves: bz#2066828
+  (rebase seabios to 1.16 release)
+
 * Thu Dec 16 2021 Jon Maloy <jmaloy@redhat.com> - 1.15.0-1.el8
 - Rebase to 1.15 (bz#2018392)
 - Resolves: bz#2018392
