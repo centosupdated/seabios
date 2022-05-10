@@ -1,0 +1,39 @@
+From fcbfa122fc237cbac6be83866a816cc1b72365a0 Mon Sep 17 00:00:00 2001
+From: Gerd Hoffmann <kraxel@redhat.com>
+Date: Fri, 29 Oct 2021 11:19:10 +0200
+Subject: [PATCH] shortcut skip-unbootable-disks optimitation
+
+RH-Author: Gerd Hoffmann <kraxel@redhat.com>
+RH-MergeRequest: 5: shortcut skip-unbootable-disks optimitation
+RH-Commit: [1/1] 7fd1cb88f70f4e91ad7c9531d59c5b7f5613103c
+RH-Bugzilla: 1924972
+RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
+RH-Acked-by: Oliver Steffen <osteffen@redhat.com>
+---
+ src/boot.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/src/boot.c b/src/boot.c
+index 1effd802..b18e7788 100644
+--- a/src/boot.c
++++ b/src/boot.c
+@@ -297,11 +297,16 @@ find_prio(const char *glob)
+ 
+ u8 is_bootprio_strict(void)
+ {
++#if 0
+     static int prio_halt = -2;
+ 
+     if (prio_halt == -2)
+         prio_halt = find_prio("HALT");
+     return prio_halt >= 0;
++#else
++    // force initializing all disks
++    return 0;
++#endif
+ }
+ 
+ int bootprio_find_pci_device(struct pci_device *pci)
+-- 
+2.35.1
+

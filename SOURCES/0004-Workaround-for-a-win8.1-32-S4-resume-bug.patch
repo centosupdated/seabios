@@ -1,4 +1,4 @@
-From 5c71a5876270b2dc0173db9ba410aa202f002428 Mon Sep 17 00:00:00 2001
+From 8629f200084ce1aab31d193280d34b5fb16e543f Mon Sep 17 00:00:00 2001
 From: Radim Krcmar <rkrcmar@redhat.com>
 Date: Mon, 10 Mar 2014 15:14:27 +0100
 Subject: Workaround for a win8.1-32 S4 resume bug
@@ -60,5 +60,5 @@ index e44e112..298a722 100644
      pic_eoi1();
  }
 -- 
-1.8.3.1
+2.27.0
 
