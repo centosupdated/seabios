@@ -1,7 +1,10 @@
-From 0dea1df1f9b9a64bd9e71dd1a7b4c6cc9962afa0 Mon Sep 17 00:00:00 2001
+From d659d62b9c094acea66f6f7506877f210a9dd182 Mon Sep 17 00:00:00 2001
 From: Andrea Arcangeli <aarcange@redhat.com>
 Date: Tue, 8 Oct 2013 17:07:23 +0200
 Subject: allow >1TB of RAM
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
 RH-Author: Andrea Arcangeli <aarcange@redhat.com>
 Message-id: <1381252043-13480-2-git-send-email-aarcange@redhat.com>
@@ -20,15 +23,15 @@ Signed-off-by: Andrea Arcangeli <aarcange@redhat.com>
  src/post.c | 7 ++++---
  2 files changed, 8 insertions(+), 6 deletions(-)
 
-Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
-(cherry picked from commit 4fee214c41b11b72b3427fda18e9eac1ee647746)
+(cherry picked from commit 0dea1df1f9b9a64bd9e71dd1a7b4c6cc9962afa0)
+Signed-off-by: Paweł Poławski <ppolawsk@redhat.com>
 ---
  src/fw/paravirt.c | 7 ++++---
  src/hw/rtc.h      | 7 ++++---
  2 files changed, 8 insertions(+), 6 deletions(-)
 
 diff --git a/src/fw/paravirt.c b/src/fw/paravirt.c
-index fba4e52..090d655 100644
+index fba4e52d..090d6555 100644
 --- a/src/fw/paravirt.c
 +++ b/src/fw/paravirt.c
 @@ -516,9 +516,10 @@ qemu_cfg_e820(void)
@@ -46,7 +49,7 @@ index fba4e52..090d655 100644
      e820_add(0x100000000ull, high, E820_RAM);
      dprintf(1, "RamSizeOver4G: 0x%016llx [cmos]\n", RamSizeOver4G);
 diff --git a/src/hw/rtc.h b/src/hw/rtc.h
-index 252e73a..c4369f8 100644
+index 252e73a4..c4369f81 100644
 --- a/src/hw/rtc.h
 +++ b/src/hw/rtc.h
 @@ -41,9 +41,10 @@
@@ -64,5 +67,5 @@ index 252e73a..c4369f8 100644
  
  // RTC register flags
 -- 
-2.27.0
+2.31.1
 
