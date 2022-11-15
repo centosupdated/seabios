@@ -1,16 +1,12 @@
 Name:           seabios
-Version:        1.15.0
-Release:        1%{?dist}
+Version:        1.16.0
+Release:        4%{?dist}
 Summary:        Open-source legacy BIOS implementation
 
 License:        LGPLv3
 URL:            https://www.coreboot.org/SeaBIOS
 
-Source0:        https://code.coreboot.org/p/seabios/downloads/get/seabios-1.15.0.tar.gz
-
-Patch0002: 0002-Workaround-for-a-win8.1-32-S4-resume-bug.patch
-Patch0003: 0003-pci-let-firmware-reserve-IO-for-pcie-pci-bridge.patch
-Patch0004: 0004-pci-reserve-resources-for-pcie-pci-bridge-to-fix-reg.patch
+Source0:        https://code.coreboot.org/p/seabios/downloads/get/seabios-1.16.0.tar.gz
 
 Source10:       config.vga-cirrus
 Source12:       config.vga-qxl
@@ -19,6 +15,20 @@ Source18:       config.seabios-256k
 Source19:       config.vga-virtio
 Source20:       config.vga-ramfb
 Source21:       config.vga-bochs-display
+
+Patch0002: 0001-Workaround-for-a-win8.1-32-S4-resume-bug.patch
+# For bz#2004662 - RFE: "Unable to allocate resource at romfile_loader_allocate:87" when running very large VMs
+Patch3: seabios-malloc-use-variable-for-ZoneHigh-size.patch
+# For bz#2004662 - RFE: "Unable to allocate resource at romfile_loader_allocate:87" when running very large VMs
+Patch4: seabios-malloc-use-large-ZoneHigh-when-there-is-enough-memor.patch
+# For bz#2086407 - qemu reboot problem with seabios 1.16.0
+Patch5: seabios-pci-refactor-the-pci_config_-functions.patch
+# For bz#2086407 - qemu reboot problem with seabios 1.16.0
+Patch6: seabios-reset-force-standard-PCI-configuration-access.patch
+# For bz#2108555 - [rhel.9.1] Loading a kernel/initrd is sometimes very slow
+Patch7: seabios-virtio-blk-use-larger-default-request-size.patch
+
+# Source-git patches
 
 BuildRequires: make
 BuildRequires: gcc
@@ -135,15 +145,36 @@ install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 %{_datadir}/seavgabios/vgabios*.bin
 
 %changelog
+* Mon Jul 25 2022 Miroslav Rezanina <mrezanin@redhat.com> - 1.16.0-4
+- seabios-virtio-blk-use-larger-default-request-size.patch [bz#2108555]
+- Resolves: bz#2108555
+  ([rhel.9.1] Loading a kernel/initrd is sometimes very slow)
+
+* Thu May 26 2022 Miroslav Rezanina <mrezanin@redhat.com> - 1.16.0-3
+- seabios-pci-refactor-the-pci_config_-functions.patch [bz#2086407]
+- seabios-reset-force-standard-PCI-configuration-access.patch [bz#2086407]
+- Resolves: bz#2086407
+  (qemu reboot problem with seabios 1.16.0)
+
+* Tue May 10 2022 Miroslav Rezanina <mrezanin@redhat.com> - 1.16.0-2
+- seabios-malloc-use-variable-for-ZoneHigh-size.patch [bz#2004662]
+- seabios-malloc-use-large-ZoneHigh-when-there-is-enough-memor.patch [bz#2004662]
+- Resolves: bz#2004662
+  (RFE: "Unable to allocate resource at romfile_loader_allocate:87" when running very large VMs)
+
+* Thu Apr 21 2022 Paweł Poławski <ppolawsk@redhat.com> - 1.16.0-1
+- Rebase to upstream 1.16.0 release [bz#2066826]
+- Resolves: bz#2066826
+  (rebase seabios to 1.16 release)
+
 * Fri Dec 17 2021 Miroslav Rezanina <mrezanin@redhat.com> - 1.15.0-1
 - Rebase to seabios to 1.15.0 [bz#2018393]
 - 0003-pci-let-firmware-reserve-IO-for-pcie-pci-bridge.patch [bz#2001732]
-- 0004-pci-reserve-resources-for-pcie-pci-bridge-to-fix-reg.patch [bz#2001732] 
+- 0004-pci-reserve-resources-for-pcie-pci-bridge-to-fix-reg.patch [bz#2001732]
 - Resolves: bz#2018393
   ([rebase] update seabios to nov '21 release)
 - Resolves: bz#2001732
   ([virtual network][qemu-6.1.0-1] Fail to hotplug nic with rtl8139 driver)
-
 
 * Wed Sep 15 2021 Miroslav Rezanina <mrezanin@redhat.com> - 1.14.0-7
 - seabios-Drop-fedora-bits-they-are-not-tested-and-currently-f.patch [bz#2004169]
