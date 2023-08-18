@@ -1,10 +1,10 @@
-%if 0%{?fedora:1}
+%if 0%{?fedora:1} || 0%{?centos_hs:1}
 %define cross 1
 %endif
 
 Name:           seabios
 Version:        1.16.2
-Release:        2%{?dist}
+Release:        2.1%{?dist}
 Summary:        Open-source legacy BIOS implementation
 
 License:        LGPL-3.0-only
@@ -119,7 +119,7 @@ build_bios() {
 # seabios
 build_bios %{_sourcedir}/config.seabios-128k bios.bin bios.bin
 build_bios %{_sourcedir}/config.seabios-256k bios.bin bios-256k.bin
-%if 0%{?fedora:1}
+%if 0%{?fedora:1} || 0%{?centos_hs:1}
 build_bios %{_sourcedir}/config.csm Csm16.bin bios-csm.bin
 build_bios %{_sourcedir}/config.coreboot bios.bin.elf bios-coreboot.bin
 build_bios %{_sourcedir}/config.seabios-microvm bios.bin bios-microvm.bin
@@ -138,7 +138,7 @@ mkdir -p $RPM_BUILD_ROOT%{_datadir}/seabios
 mkdir -p $RPM_BUILD_ROOT%{_datadir}/seavgabios
 install -m 0644 binaries/bios.bin $RPM_BUILD_ROOT%{_datadir}/seabios/bios.bin
 install -m 0644 binaries/bios-256k.bin $RPM_BUILD_ROOT%{_datadir}/seabios/bios-256k.bin
-%if 0%{?fedora:1}
+%if 0%{?fedora:1} || 0%{?centos_hs:1}
 install -m 0644 binaries/bios-csm.bin $RPM_BUILD_ROOT%{_datadir}/seabios/bios-csm.bin
 install -m 0644 binaries/bios-coreboot.bin $RPM_BUILD_ROOT%{_datadir}/seabios/bios-coreboot.bin
 install -m 0644 binaries/bios-microvm.bin $RPM_BUILD_ROOT%{_datadir}/seabios/bios-microvm.bin
@@ -160,6 +160,9 @@ install -m 0644 binaries/vgabios*.bin $RPM_BUILD_ROOT%{_datadir}/seavgabios
 
 
 %changelog
+* Fri Aug 18 2023 Davide Cavalca <dcavalca@centosproject.org> - 1.16.2-2.1
+- Enable cross build for Hyperscale
+
 * Sat Jul 22 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.16.2-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
 
